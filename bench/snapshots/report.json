@@ -1,0 +1,561 @@
+{
+  "format": "mcc_run_benchmark_summary_v1",
+  "generated_at": "2026-07-10T23:49:06.082810+00:00",
+  "config": {
+    "n_patients": 5,
+    "n_years": 6,
+    "scales": [
+      30,
+      200
+    ],
+    "repeats": 1,
+    "seed": 20240715,
+    "synth_out": "bench/synth/out",
+    "synth_seed": 20240715,
+    "snapshot_path": "bench/snapshots/baseline_report.json",
+    "out_md": "bench/snapshots/report.md",
+    "out_json": "bench/snapshots/report.json",
+    "include_diff_coverage": true
+  },
+  "scales": [
+    {
+      "scale_label": "light_30",
+      "scale": 30,
+      "report_count": 30,
+      "n_queries": 11,
+      "baseline_recall": 0.7009,
+      "baseline_precision": 0.7,
+      "baseline_mrr": 0.9091,
+      "baseline_hit_rate": 0.9091,
+      "baseline_p50_ms": 0.092,
+      "baseline_p95_ms": 0.185,
+      "mcc_p50_ms": 0.0,
+      "mcc_p95_ms": 0.0,
+      "diff_coverage": 0.1824,
+      "diff_f1": 0.1843,
+      "diff_precision": 0.1862,
+      "diff_recall": 0.1824,
+      "diff_total_predicted": 145,
+      "diff_total_expected": 148,
+      "diff_traceability": 1.0
+    },
+    {
+      "scale_label": "standard_200",
+      "scale": 200,
+      "report_count": 35,
+      "n_queries": 11,
+      "baseline_recall": 0.797,
+      "baseline_precision": 0.7655,
+      "baseline_mrr": 0.9091,
+      "baseline_hit_rate": 0.9091,
+      "baseline_p50_ms": 0.086,
+      "baseline_p95_ms": 0.162,
+      "mcc_p50_ms": 0.0,
+      "mcc_p95_ms": 0.0,
+      "diff_coverage": 0.1713,
+      "diff_f1": 0.1727,
+      "diff_precision": 0.1742,
+      "diff_recall": 0.1713,
+      "diff_total_predicted": 178,
+      "diff_total_expected": 181,
+      "diff_traceability": 1.0
+    }
+  ],
+  "per_query_ranking": [
+    {
+      "scale": "standard_200",
+      "query_id": "crea-high",
+      "category": "find",
+      "recall": 1.0,
+      "precision": 0.7,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "fpg-trend-3y",
+      "category": "time_window",
+      "recall": 1.0,
+      "precision": 0.4706,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "plt-low",
+      "category": "find",
+      "recall": 1.0,
+      "precision": 0.9,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "tc-trend",
+      "category": "trend",
+      "recall": 1.0,
+      "precision": 0.7,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "wbc-abnormal",
+      "category": "abnormal",
+      "recall": 1.0,
+      "precision": 0.8,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "plt-low",
+      "category": "find",
+      "recall": 0.9444,
+      "precision": 0.85,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "crea-high",
+      "category": "find",
+      "recall": 0.9286,
+      "precision": 0.65,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "tg-abnormal",
+      "category": "abnormal",
+      "recall": 0.9091,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "liver-panel",
+      "category": "multi_item",
+      "recall": 0.8696,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "liver-panel",
+      "category": "multi_item",
+      "recall": 0.8696,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "tg-abnormal",
+      "category": "abnormal",
+      "recall": 0.8636,
+      "precision": 0.95,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "fpg-trend-3y",
+      "category": "time_window",
+      "recall": 0.75,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "hba1c-trend",
+      "category": "trend",
+      "recall": 0.7143,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "tc-trend",
+      "category": "trend",
+      "recall": 0.7143,
+      "precision": 0.5,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "wbc-abnormal",
+      "category": "abnormal",
+      "recall": 0.6875,
+      "precision": 0.55,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "hba1c-trend",
+      "category": "trend",
+      "recall": 0.6786,
+      "precision": 0.95,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "hba1c-fpg-sync",
+      "category": "multi_item",
+      "recall": 0.6667,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "hba1c-fpg-sync",
+      "category": "multi_item",
+      "recall": 0.6667,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "hb-change-point",
+      "category": "change_point",
+      "recall": 0.6071,
+      "precision": 0.85,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "hb-change-point",
+      "category": "change_point",
+      "recall": 0.6071,
+      "precision": 0.85,
+      "mrr": 1.0,
+      "hit": true,
+      "predicted_count": 5,
+      "expected_count": 5
+    },
+    {
+      "scale": "light_30",
+      "query_id": "pacs-imaging-2y",
+      "category": "time_window",
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "hit": false,
+      "predicted_count": 5,
+      "expected_count": 0
+    },
+    {
+      "scale": "standard_200",
+      "query_id": "pacs-imaging-2y",
+      "category": "time_window",
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "hit": false,
+      "predicted_count": 5,
+      "expected_count": 0
+    }
+  ],
+  "per_item_breakdown": [
+    {
+      "scale": "light_30",
+      "item_name": "丙氨酸氨基转移酶",
+      "true_positive": 2,
+      "false_positive": 12,
+      "false_negative": 12,
+      "precision": 0.1429,
+      "recall": 0.1429,
+      "f1": 0.1429
+    },
+    {
+      "scale": "light_30",
+      "item_name": "天门冬氨酸氨基转移酶",
+      "true_positive": 4,
+      "false_positive": 12,
+      "false_negative": 12,
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25
+    },
+    {
+      "scale": "light_30",
+      "item_name": "尿素氮",
+      "true_positive": 4,
+      "false_positive": 13,
+      "false_negative": 13,
+      "precision": 0.2353,
+      "recall": 0.2353,
+      "f1": 0.2353
+    },
+    {
+      "scale": "light_30",
+      "item_name": "总胆固醇",
+      "true_positive": 2,
+      "false_positive": 10,
+      "false_negative": 10,
+      "precision": 0.1667,
+      "recall": 0.1667,
+      "f1": 0.1667
+    },
+    {
+      "scale": "light_30",
+      "item_name": "甘油三酯",
+      "true_positive": 3,
+      "false_positive": 18,
+      "false_negative": 19,
+      "precision": 0.1429,
+      "recall": 0.1364,
+      "f1": 0.1395
+    },
+    {
+      "scale": "light_30",
+      "item_name": "白细胞计数",
+      "true_positive": 0,
+      "false_positive": 11,
+      "false_negative": 11,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "scale": "light_30",
+      "item_name": "空腹血糖",
+      "true_positive": 2,
+      "false_positive": 13,
+      "false_negative": 13,
+      "precision": 0.1333,
+      "recall": 0.1333,
+      "f1": 0.1333
+    },
+    {
+      "scale": "light_30",
+      "item_name": "糖化血红蛋白",
+      "true_positive": 0,
+      "false_positive": 10,
+      "false_negative": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "scale": "light_30",
+      "item_name": "肌酐",
+      "true_positive": 2,
+      "false_positive": 13,
+      "false_negative": 13,
+      "precision": 0.1333,
+      "recall": 0.1333,
+      "f1": 0.1333
+    },
+    {
+      "scale": "light_30",
+      "item_name": "血小板计数",
+      "true_positive": 4,
+      "false_positive": 16,
+      "false_negative": 17,
+      "precision": 0.2,
+      "recall": 0.1905,
+      "f1": 0.1951
+    },
+    {
+      "scale": "light_30",
+      "item_name": "血红蛋白",
+      "true_positive": 4,
+      "false_positive": 17,
+      "false_negative": 18,
+      "precision": 0.1905,
+      "recall": 0.1818,
+      "f1": 0.186
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "丙氨酸氨基转移酶",
+      "true_positive": 2,
+      "false_positive": 12,
+      "false_negative": 12,
+      "precision": 0.1429,
+      "recall": 0.1429,
+      "f1": 0.1429
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "天门冬氨酸氨基转移酶",
+      "true_positive": 4,
+      "false_positive": 15,
+      "false_negative": 15,
+      "precision": 0.2105,
+      "recall": 0.2105,
+      "f1": 0.2105
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "尿素氮",
+      "true_positive": 4,
+      "false_positive": 16,
+      "false_negative": 16,
+      "precision": 0.2,
+      "recall": 0.2,
+      "f1": 0.2
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "总胆固醇",
+      "true_positive": 3,
+      "false_positive": 14,
+      "false_negative": 14,
+      "precision": 0.1765,
+      "recall": 0.1765,
+      "f1": 0.1765
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "甘油三酯",
+      "true_positive": 3,
+      "false_positive": 21,
+      "false_negative": 22,
+      "precision": 0.125,
+      "recall": 0.12,
+      "f1": 0.1224
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "白细胞计数",
+      "true_positive": 0,
+      "false_positive": 16,
+      "false_negative": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "空腹血糖",
+      "true_positive": 3,
+      "false_positive": 18,
+      "false_negative": 18,
+      "precision": 0.1429,
+      "recall": 0.1429,
+      "f1": 0.1429
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "糖化血红蛋白",
+      "true_positive": 1,
+      "false_positive": 14,
+      "false_negative": 14,
+      "precision": 0.0667,
+      "recall": 0.0667,
+      "f1": 0.0667
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "肌酐",
+      "true_positive": 2,
+      "false_positive": 14,
+      "false_negative": 14,
+      "precision": 0.125,
+      "recall": 0.125,
+      "f1": 0.125
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "血小板计数",
+      "true_positive": 4,
+      "false_positive": 17,
+      "false_negative": 18,
+      "precision": 0.1905,
+      "recall": 0.1818,
+      "f1": 0.186
+    },
+    {
+      "scale": "standard_200",
+      "item_name": "血红蛋白",
+      "true_positive": 5,
+      "false_positive": 21,
+      "false_negative": 22,
+      "precision": 0.1923,
+      "recall": 0.1852,
+      "f1": 0.1887
+    }
+  ],
+  "warnings": [],
+  "snapshot_before": {
+    "format": "mcc_run_benchmark_v1",
+    "generated_at": "2026-07-10T23:48:59.778934+00:00",
+    "rows_summary": [
+      {
+        "scale_label": "light_30",
+        "scale": 30,
+        "baseline_recall": 0.7009440109736552,
+        "diff_coverage": 0.18243243243243243
+      }
+    ]
+  },
+  "snapshot_after": {
+    "format": "mcc_run_benchmark_v1",
+    "generated_at": "2026-07-10T23:49:06.082810+00:00",
+    "rows_summary": [
+      {
+        "scale_label": "light_30",
+        "scale": 30,
+        "baseline_recall": 0.7009440109736552,
+        "diff_coverage": 0.18243243243243243
+      },
+      {
+        "scale_label": "standard_200",
+        "scale": 200,
+        "baseline_recall": 0.7969773967797683,
+        "diff_coverage": 0.1712707182320442
+      }
+    ]
+  }
+}

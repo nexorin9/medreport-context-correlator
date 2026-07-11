@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "PACS_PDF-P0001-0052",
+  "source_kind": "PACS_PDF",
+  "observed_at": "2023-07-13T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "天门冬氨酸氨基转移酶",
+      "prev_value": 21.231,
+      "curr_value": null,
+      "prev_unit": "U/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 13.0,
+      "prev_ref_high": 35.0,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "LIS_HL7-P0001-0051",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "肌酐",
+      "prev_value": 83.477,
+      "curr_value": null,
+      "prev_unit": "umol/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "umol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 53.0,
+      "prev_ref_high": 115.0,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "LIS_HL7-P0001-0051",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "空腹血糖",
+      "prev_value": 5.829,
+      "curr_value": null,
+      "prev_unit": "mmol/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 3.9,
+      "prev_ref_high": 6.1,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "LIS_HL7-P0001-0051",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "总胆固醇",
+      "prev_value": 5.323,
+      "curr_value": null,
+      "prev_unit": "mmol/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 2.8,
+      "prev_ref_high": 5.7,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "LIS_HL7-P0001-0051",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "尿素氮",
+      "at_time": "2023-06-04T09:00:00+00:00",
+      "magnitude": 3.8540189928651776,
+      "method": "zscore",
+      "evidence_accession_no": "PACS_PDF-P0001-0052"
+    },
+    {
+      "item_name": "总胆固醇",
+      "at_time": "2023-06-24T09:00:00+00:00",
+      "magnitude": 2.1045717109609834,
+      "method": "zscore",
+      "evidence_accession_no": "PACS_PDF-P0001-0052"
+    }
+  ],
+  "payload_summary": {
+    "n_findings": 1,
+    "is_abnormal": true,
+    "size_bytes": 2198
+  }
+}

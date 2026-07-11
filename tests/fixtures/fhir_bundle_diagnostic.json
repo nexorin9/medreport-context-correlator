@@ -1,0 +1,75 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "fhir-bundle-001",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/P-BUNDLE-EXAMPLE"
+        },
+        "effectiveDateTime": "2024-06-01T10:00:00Z",
+        "issued": "2024-06-01T10:30:00Z",
+        "contained": [
+          {
+            "resourceType": "Observation",
+            "id": "obs-hba1c",
+            "status": "final",
+            "code": {
+              "text": "HbA1c",
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "4548-4",
+                  "display": "Hemoglobin A1c"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 7.8,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "referenceRange": [
+              {
+                "low": {"value": 4.0, "unit": "%"},
+                "high": {"value": 6.0, "unit": "%"}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "fhir-bundle-002",
+        "status": "final",
+        "code": {
+          "text": "Lipid panel"
+        },
+        "subject": {
+          "reference": "Patient/P-BUNDLE-EXAMPLE"
+        },
+        "effectiveDateTime": "2024-06-01T10:05:00Z",
+        "issued": "2024-06-01T10:35:00Z",
+        "result": [
+          {"reference": "#placeholder-not-contained"}
+        ]
+      }
+    }
+  ]
+}

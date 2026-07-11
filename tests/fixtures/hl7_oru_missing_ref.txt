@@ -1,0 +1,7 @@
+MSH|^~\&|LIS|HOSPITAL_A|HIS|HOSPITAL_A|20240715110000||ORU^R01|MSG00002|P|2.5
+PID|1||PAT0002^^^HOSPITAL_A^MR||WANG^FANG||19750505|F
+OBR|1|ACC0002|FILL0002|LIPID^Lipid Panel^L|||20240715104500
+OBX|1|NM|CHOL^Total Cholesterol^L||5.2|mmol/L||N|||F
+OBX|2|NM|TG^Triglycerides^L||1.8|mmol/L||N|||F
+OBX|3|NM|HDL^HDL Cholesterol^L||1.5|mmol/L||N|||F
+NTE|1|L|Reference ranges intentionally omitted by sending LIS.

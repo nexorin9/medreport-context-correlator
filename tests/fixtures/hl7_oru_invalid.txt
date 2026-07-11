@@ -1,0 +1,3 @@
+This is not a valid HL7 v2 message at all
+just plain ASCII text with no MSH header
+should be routed to UnparsedAdapter by SourceRouter

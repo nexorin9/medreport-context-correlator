@@ -1,0 +1,100 @@
+# ===== Python runtime =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+
+# ===== Node / frontend =====
+node_modules/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+
+# ===== Build / coverage =====
+coverage/
+.coverage
+htmlcov/
+*.cover
+.tox/
+.nox/
+
+# ===== Type checking / linting =====
+.mypy_cache/
+.pyright_cache/
+.ruff_cache/
+.pylint.d/
+.eslintcache
+
+# ===== Test artifacts =====
+.pytest_cache/
+junit/
+coverage.xml
+.tox/
+test-output.log
+build.log
+test-results/
+
+# ===== Runtime data & logs (project-local) =====
+data/
+logs/
+*.log
+tmp/
+temp/
+.tmp/
+.cache/
+
+# ===== Environment & secrets =====
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# ===== Models & large artifacts =====
+models/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.h5
+
+# ===== IDE / editor =====
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== Bench / synth outputs =====
+bench/synth/out/
+bench/realistic/out/
+bench/snapshots/cache/
+
+# ===== Round metadata (must not enter published project) =====
+score.json
+
+# ===== Misc =====
+*.tmp
+*.temp
+*.bak
+*~
+.AppleDouble
+.LSOverride

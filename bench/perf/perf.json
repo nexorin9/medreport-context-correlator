@@ -1,0 +1,97 @@
+{
+  "format": "mcc_perf_v1",
+  "metadata": {
+    "timestamp": "2026-07-10T21:46:00.197122+00:00",
+    "repeats": 2,
+    "warmup": 1,
+    "seed": 0,
+    "latency_cold_ms": 80,
+    "latency_warm_ms": 25
+  },
+  "results": [
+    {
+      "run_label": "mcc_scale_20",
+      "scale": "light_20",
+      "repeats": 2,
+      "warmup": 1,
+      "samples_ms": [
+        45,
+        44,
+        47,
+        45,
+        43,
+        45,
+        48,
+        41,
+        43,
+        44,
+        45,
+        42,
+        40,
+        42
+      ],
+      "cache_hits": 14,
+      "cache_misses": 0,
+      "total_prompt_tokens": 49000,
+      "total_completion_tokens": 3360,
+      "elapsed_total_ms": 957,
+      "metadata": {
+        "patient_id": "P-PERF-001",
+        "report_count": 20,
+        "query_count": 7,
+        "seed": 20,
+        "timestamp": "2026-07-10T21:45:58.197465+00:00"
+      },
+      "count": 14,
+      "p50_ms": 44.0,
+      "p95_ms": 47.0,
+      "p99_ms": 48.0,
+      "max_ms": 48.0,
+      "mean_ms": 43.857142857142854,
+      "cache_hit_rate": 1.0,
+      "tokens_per_s": 54712.64367816092
+    },
+    {
+      "run_label": "mcc_scale_50",
+      "scale": "light_50",
+      "repeats": 2,
+      "warmup": 1,
+      "samples_ms": [
+        53,
+        50,
+        52,
+        50,
+        50,
+        49,
+        49,
+        49,
+        49,
+        43,
+        38,
+        47,
+        49,
+        59
+      ],
+      "cache_hits": 14,
+      "cache_misses": 0,
+      "total_prompt_tokens": 49000,
+      "total_completion_tokens": 3360,
+      "elapsed_total_ms": 1015,
+      "metadata": {
+        "patient_id": "P-PERF-001",
+        "report_count": 50,
+        "query_count": 7,
+        "seed": 50,
+        "timestamp": "2026-07-10T21:45:59.181071+00:00"
+      },
+      "count": 14,
+      "p50_ms": 49.0,
+      "p95_ms": 53.0,
+      "p99_ms": 59.0,
+      "max_ms": 59.0,
+      "mean_ms": 49.07142857142857,
+      "cache_hit_rate": 1.0,
+      "tokens_per_s": 51586.206896551725
+    }
+  ]
+}

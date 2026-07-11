@@ -1,0 +1,121 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medreport-context-correlator"
+version = "0.1.0"
+description = "MedReport Context Correlator — long-context semantic retrieval and cross-year comparison engine for patient LIS/PACS/RIS/EMR reports."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "ChaosForge", email = "chaosforge@example.invalid" },
+]
+keywords = [
+    "medical-informatics",
+    "long-context",
+    "LIS",
+    "PACS",
+    "FHIR",
+    "AuditEvent",
+    "DiffPoint",
+    "clinical-report-comparison",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Database",
+]
+
+# Runtime deps are tracked in requirements.txt for finer control; here we only
+# declare the minimum that `pip install -e .` would need if someone wants it.
+dependencies = [
+    "pydantic>=2.6,<3.0",
+    "typer>=0.12,<1.0",
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "respx>=0.21",
+    "freezegun>=1.4",
+]
+embed = [
+    "sentence-transformers>=2.6",
+]
+hl7 = [
+    "python-hl7>=0.4",
+]
+pacs = [
+    "pdfplumber>=0.10",
+    "pydicom>=2.4",
+    "reportlab>=4.0",
+]
+fhir = [
+    "fhirclient>=4.1",
+    "fhir.resources>=7.0",
+]
+crypto = [
+    "gmssl>=3.2",
+]
+all = [
+    "medreport-context-correlator[dev,embed,hl7,pacs,fhir,crypto]",
+]
+
+[project.scripts]
+mcc = "mcc.cli.main:app"
+mcc-config-print = "mcc.config.__main__:main"
+mcc-llm-upgrade-check = "mcc.llm.upgrade_check:main"
+
+[project.urls]
+Homepage = "https://github.com/chaosforge/medreport-context-correlator"
+Issues = "https://github.com/chaosforge/medreport-context-correlator/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcc = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--tb=short",
+]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning:pydantic.*",
+    "ignore::DeprecationWarning:hl7.*",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/mcc"]
+omit = [
+    "src/mcc/__main__.py",
+    "src/mcc/cli/__main__.py",
+    "tests/*",
+    "bench/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]

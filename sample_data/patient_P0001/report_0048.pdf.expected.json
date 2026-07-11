@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "PACS_PDF-P0001-0048",
+  "source_kind": "PACS_PDF",
+  "observed_at": "2023-05-01T09:00:00+00:00",
+  "expected_diff_points": [],
+  "expected_change_points": [
+    {
+      "item_name": "糖化血红蛋白",
+      "at_time": "2023-03-11T09:00:00+00:00",
+      "magnitude": 8.934883727902726,
+      "method": "zscore",
+      "evidence_accession_no": "PACS_PDF-P0001-0048"
+    }
+  ],
+  "payload_summary": {
+    "n_findings": 1,
+    "is_abnormal": false,
+    "size_bytes": 2200
+  }
+}

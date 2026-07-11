@@ -1,0 +1,87 @@
+{
+  "snapshot_id": "v1_hallucination_degraded",
+  "description": "LLM 幻觉降级：模型返回了不在原报告中的 chunk_id，触发 summarizer 校验失败 → 期望 LlmSummarizer 返回 DegradedSummary（is_degraded=true），warnings 含剔除说明。",
+  "prompt_template_version": "v1.0.0",
+  "output_schema_version": "v1.0.0",
+  "expected_token_usage": 384,
+  "query": "ALT 趋势",
+  "patient_id": "P-T35-0004",
+  "reports": [
+    {
+      "type": "LIS - 肝功能",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0004",
+      "accession_no": "LIS-2024-0301",
+      "observed_at": "2024-05-20T02:00:00Z",
+      "items": [
+        {
+          "name": "丙氨酸氨基转移酶",
+          "code": "ALT",
+          "value": 42.0,
+          "unit": "U/L",
+          "ref_low": 7.0,
+          "ref_high": 40.0,
+          "abnormal_flag": "H",
+          "raw_excerpt": "ALT 42 U/L (R 7-40) H"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2024-0301-c1",
+          "section": "COMMENT",
+          "text": "ALT 轻度升高，建议随访。"
+        }
+      ],
+      "ref_snapshot_at": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "diff_points": [
+    {
+      "item_name": "丙氨酸氨基转移酶",
+      "prev_value": null,
+      "curr_value": 42.0,
+      "prev_ref": [7.0, 40.0],
+      "curr_ref": [7.0, 40.0],
+      "delta": null,
+      "abnormal_flag_change": "UNKNOWN->H",
+      "is_abnormal_now": true,
+      "evidence": {
+        "prev_report_id": null,
+        "curr_report_id": "LIS-2024-0301",
+        "prev_chunk_id": null,
+        "curr_chunk_id": "LIS-2024-0301-c1"
+      }
+    }
+  ],
+  "llm_response_simulated": {
+    "summary_text": "ALT 升高（虚构引用）。",
+    "referenced_chunk_ids": [
+      "LIS-2024-0301-c1",
+      "LIS-FAKE-9999-c1",
+      "LIS-FAKE-8888-c1"
+    ],
+    "high_level_findings": [
+      {
+        "finding": "ALT 较前升高",
+        "supporting_chunk_ids": [
+          "LIS-2024-0301-c1",
+          "LIS-FAKE-7777-c1"
+        ]
+      }
+    ],
+    "warnings": [],
+    "notes": "model output with hallucinated chunk_ids"
+  },
+  "expected": {
+    "is_degraded_required": true,
+    "summary_text_must_equal": "",
+    "warnings_must_contain": ["未在原报告出现", "chunk_id"],
+    "disclaimer_must_contain": "不构成诊断建议",
+    "watermark_must_equal": "ai_summary=true",
+    "invalid_chunk_ids_detected": [
+      "LIS-FAKE-9999-c1",
+      "LIS-FAKE-8888-c1",
+      "LIS-FAKE-7777-c1"
+    ]
+  }
+}

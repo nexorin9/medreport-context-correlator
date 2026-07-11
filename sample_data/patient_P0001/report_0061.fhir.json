@@ -1,0 +1,363 @@
+{
+  "resourceType": "Bundle",
+  "id": "bundle-FHIR_DIAGNOSTIC_REPORT-P0001-0061",
+  "type": "collection",
+  "timestamp": "2023-12-18T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "FHIR_DIAGNOSTIC_REPORT-P0001-0061",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11502-2",
+              "display": "Laboratory report"
+            }
+          ],
+          "text": "Laboratory Report"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2023-12-18T09:00:00Z",
+        "issued": "2023-12-18T09:00:00Z",
+        "performer": [
+          {
+            "display": "MCC Synth Lab"
+          }
+        ],
+        "result": [
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-01"
+          },
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-02"
+          },
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-03"
+          },
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-04"
+          },
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-05"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-01",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "TG",
+              "display": "甘油三酯"
+            }
+          ],
+          "text": "甘油三酯"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2023-12-18T09:00:00Z",
+        "valueQuantity": {
+          "value": 0.0,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "L"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 0.4,
+              "unit": "mmol/L"
+            },
+            "high": {
+              "value": 1.7,
+              "unit": "mmol/L"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-02",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "ALT",
+              "display": "丙氨酸氨基转移酶"
+            }
+          ],
+          "text": "丙氨酸氨基转移酶"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2023-12-18T09:00:00Z",
+        "valueQuantity": {
+          "value": 25.836,
+          "unit": "U/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "U/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 7.0,
+              "unit": "U/L"
+            },
+            "high": {
+              "value": 40.0,
+              "unit": "U/L"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-03",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "TC",
+              "display": "总胆固醇"
+            }
+          ],
+          "text": "总胆固醇"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2023-12-18T09:00:00Z",
+        "valueQuantity": {
+          "value": 4.283,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 2.8,
+              "unit": "mmol/L"
+            },
+            "high": {
+              "value": 5.7,
+              "unit": "mmol/L"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-04",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "HGB",
+              "display": "血红蛋白"
+            }
+          ],
+          "text": "血红蛋白"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2023-12-18T09:00:00Z",
+        "valueQuantity": {
+          "value": 144.574,
+          "unit": "g/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 130.0,
+              "unit": "g/L"
+            },
+            "high": {
+              "value": 175.0,
+              "unit": "g/L"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0061-05",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "PLT",
+              "display": "血小板计数"
+            }
+          ],
+          "text": "血小板计数"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2023-12-18T09:00:00Z",
+        "valueQuantity": {
+          "value": 222.973,
+          "unit": "10^9/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "10^9/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 125.0,
+              "unit": "10^9/L"
+            },
+            "high": {
+              "value": 350.0,
+              "unit": "10^9/L"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "seed": 20240715,
+  "patient_id": "P-MIXED-EXAMPLE",
+  "generated_at": "2026-07-10T17:32:21.103249+00:00",
+  "files": [
+    {
+      "path": "hl7_oru_mix_001.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-01-15T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_002.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-01-20T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_003.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-01-28T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_004.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-02-03T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_005.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-02-10T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 396
+    },
+    {
+      "path": "hl7_oru_mix_006.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-02-19T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_007.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-02-26T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_008.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-03-02T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_009.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-03-12T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 395
+    },
+    {
+      "path": "hl7_oru_mix_010.hl7",
+      "source_kind": "LIS_HL7",
+      "observed_at": "2023-03-18T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 396
+    },
+    {
+      "path": "pacs_pdf_mix_001.pdf",
+      "source_kind": "PACS_PDF",
+      "observed_at": "2023-02-09T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 910
+    },
+    {
+      "path": "pacs_pdf_mix_002.pdf",
+      "source_kind": "PACS_PDF",
+      "observed_at": "2023-03-11T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 910
+    },
+    {
+      "path": "pacs_pdf_mix_003.pdf",
+      "source_kind": "PACS_PDF",
+      "observed_at": "2023-04-10T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 910
+    },
+    {
+      "path": "pacs_pdf_mix_004.pdf",
+      "source_kind": "PACS_PDF",
+      "observed_at": "2023-05-08T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 910
+    },
+    {
+      "path": "pacs_pdf_mix_005.pdf",
+      "source_kind": "PACS_PDF",
+      "observed_at": "2023-06-05T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 910
+    },
+    {
+      "path": "fhir_dr_mix_001.json",
+      "source_kind": "FHIR_DIAGNOSTIC_REPORT",
+      "observed_at": "2023-03-06T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 1367
+    },
+    {
+      "path": "fhir_dr_mix_002.json",
+      "source_kind": "FHIR_DIAGNOSTIC_REPORT",
+      "observed_at": "2023-05-06T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 1367
+    },
+    {
+      "path": "fhir_dr_mix_003.json",
+      "source_kind": "FHIR_DIAGNOSTIC_REPORT",
+      "observed_at": "2023-07-04T09:00:00+00:00",
+      "corrupt": false,
+      "size_bytes": 1367
+    },
+    {
+      "path": "corrupt_pdf_mix.bin",
+      "source_kind": "UNPARSED",
+      "observed_at": "2023-07-24T09:00:00+00:00",
+      "corrupt": true,
+      "expected_reason_excerpt": "%PDF-1.4 corrupted",
+      "size_bytes": 51
+    },
+    {
+      "path": "corrupt_binary_mix.bin",
+      "source_kind": "UNPARSED",
+      "observed_at": "2023-08-03T09:00:00+00:00",
+      "corrupt": true,
+      "expected_reason_excerpt": null,
+      "size_bytes": 256
+    }
+  ],
+  "expectations": {
+    "parsed_by_source_kind": {
+      "LIS_HL7": 10,
+      "PACS_PDF": 5,
+      "FHIR_DIAGNOSTIC_REPORT": 3
+    },
+    "unparsed_count": 2,
+    "warnings_min": 2
+  },
+  "total_files": 20
+}

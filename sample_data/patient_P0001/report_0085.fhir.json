@@ -1,0 +1,237 @@
+{
+  "resourceType": "Bundle",
+  "id": "bundle-FHIR_DIAGNOSTIC_REPORT-P0001-0085",
+  "type": "collection",
+  "timestamp": "2025-02-21T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "FHIR_DIAGNOSTIC_REPORT-P0001-0085",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11502-2",
+              "display": "Laboratory report"
+            }
+          ],
+          "text": "Laboratory Report"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2025-02-21T09:00:00Z",
+        "issued": "2025-02-21T09:00:00Z",
+        "performer": [
+          {
+            "display": "MCC Synth Lab"
+          }
+        ],
+        "result": [
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0085-01"
+          },
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0085-02"
+          },
+          {
+            "reference": "Observation/obs-FHIR_DIAGNOSTIC_REPORT-P0001-0085-03"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0085-01",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "HbA1c",
+              "display": "糖化血红蛋白"
+            }
+          ],
+          "text": "糖化血红蛋白"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2025-02-21T09:00:00Z",
+        "valueQuantity": {
+          "value": 5.984,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4.0,
+              "unit": "%"
+            },
+            "high": {
+              "value": 6.0,
+              "unit": "%"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0085-02",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "WBC",
+              "display": "白细胞计数"
+            }
+          ],
+          "text": "白细胞计数"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2025-02-21T09:00:00Z",
+        "valueQuantity": {
+          "value": 11.42,
+          "unit": "10^9/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "10^9/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4.0,
+              "unit": "10^9/L"
+            },
+            "high": {
+              "value": 10.0,
+              "unit": "10^9/L"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-FHIR_DIAGNOSTIC_REPORT-P0001-0085-03",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "PLT",
+              "display": "血小板计数"
+            }
+          ],
+          "text": "血小板计数"
+        },
+        "subject": {
+          "reference": "Patient/P0001"
+        },
+        "effectiveDateTime": "2025-02-21T09:00:00Z",
+        "valueQuantity": {
+          "value": 193.899,
+          "unit": "10^9/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "10^9/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 125.0,
+              "unit": "10^9/L"
+            },
+            "high": {
+              "value": 350.0,
+              "unit": "10^9/L"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

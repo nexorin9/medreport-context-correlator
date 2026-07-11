@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "PACS_PDF-P0001-0067",
+  "source_kind": "PACS_PDF",
+  "observed_at": "2024-04-05T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "丙氨酸氨基转移酶",
+      "prev_value": 21.886,
+      "curr_value": null,
+      "prev_unit": "U/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 7.0,
+      "prev_ref_high": 40.0,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0066",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "肌酐",
+      "prev_value": 79.731,
+      "curr_value": null,
+      "prev_unit": "umol/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "umol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 53.0,
+      "prev_ref_high": 115.0,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0066",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "甘油三酯",
+      "prev_value": 0.0,
+      "curr_value": null,
+      "prev_unit": "mmol/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 0.4,
+      "prev_ref_high": 1.7,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0066",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "尿素氮",
+      "at_time": "2024-03-04T09:00:00+00:00",
+      "magnitude": 3.1067685463880466,
+      "method": "zscore",
+      "evidence_accession_no": "PACS_PDF-P0001-0067"
+    },
+    {
+      "item_name": "总胆固醇",
+      "at_time": "2024-02-14T09:00:00+00:00",
+      "magnitude": 3.7760020096805538,
+      "method": "zscore",
+      "evidence_accession_no": "PACS_PDF-P0001-0067"
+    },
+    {
+      "item_name": "白细胞计数",
+      "at_time": "2023-10-28T09:00:00+00:00",
+      "magnitude": 4.542094941248331,
+      "method": "zscore",
+      "evidence_accession_no": "PACS_PDF-P0001-0067"
+    },
+    {
+      "item_name": "血红蛋白",
+      "at_time": "2024-03-04T09:00:00+00:00",
+      "magnitude": 10.864804075151998,
+      "method": "zscore",
+      "evidence_accession_no": "PACS_PDF-P0001-0067"
+    }
+  ],
+  "payload_summary": {
+    "n_findings": 1,
+    "is_abnormal": false,
+    "size_bytes": 2198
+  }
+}

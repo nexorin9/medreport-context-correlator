@@ -1,0 +1,17 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "fhir-dr-ref-001",
+  "status": "current",
+  "subject": {
+    "reference": "Patient/P-DOC-EXAMPLE"
+  },
+  "date": "2024-07-04T12:00:00+08:00",
+  "content": [
+    {
+      "attachment": {
+        "contentType": "application/pdf",
+        "data": "JVBERi0xLjQKJcfsj6IKMyAwIG9iago8PC9MZW5ndGggNDI+PnN0cmVhbQpCVCAvRjEgMTIgVGYgKEhlbGxvKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjEgMCBvYmoKPDwvVHlwZS9DYXRhbG9nL1BhZ2VzIDIgMCBSPj4KZW5kb2JqCjIgMCBvYmoKPDwvVHlwZS9QYWdlcy9LaWRzWzQgMCBSXS9Db3VudCAxPj4KZW5kb2JqCjQgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAxIDAgUi9NZWRpYUJveFswIDAgNTk1IDg0Ml0vQ29udGVudHMgMyAwIFIvUmVzb3VyY2VzPDwvRm9udDw8L0YxIDw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYT4+Pj4+Pj4+CmVuZG9iagp4cmVmCjAgNQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA3OCAwMDAwMCBuIAowMDAwMDAwMDE3IDAwMDAwIG4gCjAwMDAwMDA0MDIgMDAwMDAgbiAKdHJhaWxlcgo8PC9TaXplIDUvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxNjEKJSVFT0YK"
+      }
+    }
+  ]
+}

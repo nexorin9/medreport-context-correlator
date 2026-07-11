@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "LIS_HL7-P0001-0019",
+  "source_kind": "LIS_HL7",
+  "observed_at": "2021-11-29T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "天门冬氨酸氨基转移酶",
+      "prev_value": null,
+      "curr_value": 24.544,
+      "prev_unit": null,
+      "curr_unit": "U/L",
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 13.0,
+      "curr_ref_high": 35.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0019",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "血红蛋白",
+      "prev_value": null,
+      "curr_value": 190.173,
+      "prev_unit": null,
+      "curr_unit": "g/L",
+      "delta": null,
+      "value_axis": "g/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 130.0,
+      "curr_ref_high": 175.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0019",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "甘油三酯",
+      "prev_value": null,
+      "curr_value": 1.451,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 0.4,
+      "curr_ref_high": 1.7,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0019",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "血红蛋白",
+      "at_time": "2021-11-29T09:00:00+00:00",
+      "magnitude": 5.53070924333357,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0019"
+    }
+  ],
+  "payload_summary": {
+    "n_obx": 3,
+    "n_segments": 7
+  }
+}

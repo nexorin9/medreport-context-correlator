@@ -1,0 +1,21 @@
+demo_query.png — 自然语言查询页面截图占位
+==============================================
+
+内容（由浏览器手动截屏后替换此 .txt 文件为同名 .png）：
+
+- 上方：DisclaimerBanner（顶部固定）
+  - 文字：本输出为信息汇总参考，不构成诊断建议。
+  - 水印：ai_summary=true
+- 中部：QueryPanel
+  - 输入框：「近三年 HbA1c 变化趋势」
+  - 提交按钮：搜索
+  - 命中报告清单：列出 ≥5 条 accession_no
+  - 每条带原报告段落引用（chunk_id 可点击）
+- 右侧：override 留痕按钮（采纳 / 修正 / 驳回）
+
+截屏步骤：
+1. bash scripts/demo.sh --local --skip-screenshots
+2. 浏览器打开 http://127.0.0.1:5173
+3. 切到 QueryPanel，输入查询，提交
+4. 浏览器开发者工具 → 截屏 → 存为 docs/screenshots/demo_query.png
+5. 删除本 .placeholder.txt

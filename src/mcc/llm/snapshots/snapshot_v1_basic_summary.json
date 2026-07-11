@@ -1,0 +1,119 @@
+{
+  "snapshot_id": "v1_basic_summary",
+  "description": "基础 happy-path：单份 LIS 报告 → 结构化 diff 摘要，包含 referenced_chunk_ids + disclaimer + watermark。",
+  "prompt_template_version": "v1.0.0",
+  "output_schema_version": "v1.0.0",
+  "expected_token_usage": 512,
+  "query": "近 1 年空腹血糖变化趋势",
+  "patient_id": "P-T35-0001",
+  "reports": [
+    {
+      "type": "LIS - 血糖",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0001",
+      "accession_no": "LIS-2024-0001",
+      "observed_at": "2024-03-15T01:30:00Z",
+      "items": [
+        {
+          "name": "空腹血糖",
+          "code": "GLU-FPG",
+          "value": 6.8,
+          "unit": "mmol/L",
+          "ref_low": 3.9,
+          "ref_high": 6.1,
+          "abnormal_flag": "H",
+          "raw_excerpt": "GLU 6.8 mmol/L (R 3.9-6.1) H"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2024-0001-c1",
+          "section": "COMMENT",
+          "text": "本次空腹血糖轻度升高，建议结合 HbA1c 复查。"
+        }
+      ],
+      "ref_snapshot_at": "2024-01-01T00:00:00Z"
+    },
+    {
+      "type": "LIS - 血糖",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0001",
+      "accession_no": "LIS-2024-0099",
+      "observed_at": "2024-09-12T01:30:00Z",
+      "items": [
+        {
+          "name": "空腹血糖",
+          "code": "GLU-FPG",
+          "value": 7.4,
+          "unit": "mmol/L",
+          "ref_low": 3.9,
+          "ref_high": 6.1,
+          "abnormal_flag": "H",
+          "raw_excerpt": "GLU 7.4 mmol/L (R 3.9-6.1) H"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2024-0099-c1",
+          "section": "COMMENT",
+          "text": "空腹血糖较前次 6.8 进一步升高 0.6 mmol/L。"
+        }
+      ],
+      "ref_snapshot_at": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "diff_points": [
+    {
+      "item_name": "空腹血糖",
+      "prev_value": 6.8,
+      "curr_value": 7.4,
+      "prev_ref": [3.9, 6.1],
+      "curr_ref": [3.9, 6.1],
+      "delta": 0.6,
+      "abnormal_flag_change": "H->H",
+      "is_abnormal_now": true,
+      "evidence": {
+        "prev_report_id": "LIS-2024-0001",
+        "curr_report_id": "LIS-2024-0099",
+        "prev_chunk_id": "LIS-2024-0001-c1",
+        "curr_chunk_id": "LIS-2024-0099-c1"
+      }
+    }
+  ],
+  "llm_response_simulated": {
+    "summary_text": "近 1 年患者空腹血糖从 6.8 mmol/L 升高至 7.4 mmol/L，幅度 0.6 mmol/L，两次结果均高于参考范围 3.9-6.1 mmol/L。",
+    "referenced_chunk_ids": ["LIS-2024-0001-c1", "LIS-2024-0099-c1"],
+    "high_level_findings": [
+      {
+        "finding": "空腹血糖持续高于参考范围上限",
+        "supporting_chunk_ids": ["LIS-2024-0001-c1", "LIS-2024-0099-c1"]
+      }
+    ],
+    "warnings": [],
+    "notes": "两次结果都来自同一 patient_id，时间跨度约 6 个月。"
+  },
+  "expected": {
+    "schema_required_fields": [
+      "summary_text",
+      "referenced_chunk_ids",
+      "high_level_findings",
+      "warnings",
+      "notes",
+      "disclaimer",
+      "watermark",
+      "prompt_template_version",
+      "output_schema_version"
+    ],
+    "referenced_chunk_ids_subset": [
+      "LIS-2024-0001-c1",
+      "LIS-2024-0099-c1"
+    ],
+    "watermark_must_equal": "ai_summary=true",
+    "disclaimer_must_contain": "不构成诊断建议",
+    "high_level_findings_min_count": 1,
+    "summary_text_max_chars": 800,
+    "summary_text_must_be_string": true,
+    "summary_text_should_mention_diff": "升高",
+    "referenced_chunk_ids_must_be_subset_of_real_chunks": true
+  }
+}

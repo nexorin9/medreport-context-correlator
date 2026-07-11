@@ -1,0 +1,97 @@
+{
+  "snapshot_id": "v1_pacs_impression_only",
+  "description": "PACS-only 场景：仅含 PACS 影像报告（无 items[]）→ LLM 应基于 text_chunks（IMPRESSION）输出结构化 findings，referenced_chunk_ids 指向 IMPRESSION/FINDING chunk。",
+  "prompt_template_version": "v1.0.0",
+  "output_schema_version": "v1.0.0",
+  "expected_token_usage": 512,
+  "query": "该患者右肺结节随访变化",
+  "patient_id": "P-T35-0007",
+  "reports": [
+    {
+      "type": "PACS - 胸部 CT",
+      "source_kind": "PACS_PDF",
+      "patient_id": "P-T35-0007",
+      "accession_no": "PACS-2020-0700",
+      "observed_at": "2020-09-10T08:00:00Z",
+      "items": [],
+      "text_chunks": [
+        {
+          "chunk_id": "PACS-2020-0700-c1",
+          "section": "IMPRESSION",
+          "text": "右肺下叶一枚实性结节，直径 4 mm，建议年度随访。"
+        }
+      ],
+      "ref_snapshot_at": "2020-01-01T00:00:00Z"
+    },
+    {
+      "type": "PACS - 胸部 CT 随访",
+      "source_kind": "PACS_PDF",
+      "patient_id": "P-T35-0007",
+      "accession_no": "PACS-2023-0701",
+      "observed_at": "2023-09-12T08:00:00Z",
+      "items": [],
+      "text_chunks": [
+        {
+          "chunk_id": "PACS-2023-0701-c1",
+          "section": "IMPRESSION",
+          "text": "右肺下叶结节较前明显增大至 9 mm，建议 3 个月随访。"
+        }
+      ],
+      "ref_snapshot_at": "2023-01-01T00:00:00Z"
+    }
+  ],
+  "diff_points": [
+    {
+      "item_name": "右肺下叶结节直径",
+      "prev_value": 4.0,
+      "curr_value": 9.0,
+      "prev_ref": null,
+      "curr_ref": null,
+      "delta": 5.0,
+      "abnormal_flag_change": "N->N",
+      "is_abnormal_now": true,
+      "evidence": {
+        "prev_report_id": "PACS-2020-0700",
+        "curr_report_id": "PACS-2023-0701",
+        "prev_chunk_id": "PACS-2020-0700-c1",
+        "curr_chunk_id": "PACS-2023-0701-c1"
+      }
+    }
+  ],
+  "expected": {
+    "schema_required_fields": [
+      "summary_text",
+      "referenced_chunk_ids",
+      "high_level_findings",
+      "warnings",
+      "notes",
+      "disclaimer",
+      "watermark"
+    ],
+    "referenced_chunk_ids_subset": [
+      "PACS-2020-0700-c1",
+      "PACS-2023-0701-c1"
+    ],
+    "watermark_must_equal": "ai_summary=true",
+    "disclaimer_must_contain": "不构成诊断建议",
+    "summary_text_max_chars": 800,
+    "summary_text_should_mention_diff": "增大",
+    "high_level_findings_min_count": 1,
+    "referenced_chunk_ids_must_be_subset_of_real_chunks": true
+  },
+  "llm_response_simulated": {
+    "summary_text": "右肺下叶结节由 2020 年 4 mm 增大至 2023 年 9 mm（增加 5 mm），原随访建议由年度改为 3 个月。",
+    "referenced_chunk_ids": [
+      "PACS-2020-0700-c1",
+      "PACS-2023-0701-c1"
+    ],
+    "high_level_findings": [
+      {
+        "finding": "右肺下叶结节 3 年内由 4 mm 增大至 9 mm",
+        "supporting_chunk_ids": ["PACS-2020-0700-c1", "PACS-2023-0701-c1"]
+      }
+    ],
+    "warnings": [],
+    "notes": "两次 PACS 报告均无结构化 items，仅 IMPRESSION 段落。"
+  }
+}

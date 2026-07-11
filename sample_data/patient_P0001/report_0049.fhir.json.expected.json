@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0049",
+  "source_kind": "FHIR_DIAGNOSTIC_REPORT",
+  "observed_at": "2023-05-16T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "丙氨酸氨基转移酶",
+      "prev_value": null,
+      "curr_value": 29.165,
+      "prev_unit": null,
+      "curr_unit": "U/L",
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 7.0,
+      "curr_ref_high": 40.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0049",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "白细胞计数",
+      "prev_value": null,
+      "curr_value": 6.357,
+      "prev_unit": null,
+      "curr_unit": "10^9/L",
+      "delta": null,
+      "value_axis": "10^9/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 4.0,
+      "curr_ref_high": 10.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0049",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "糖化血红蛋白",
+      "at_time": "2023-03-11T09:00:00+00:00",
+      "magnitude": 8.934883727902726,
+      "method": "zscore",
+      "evidence_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0049"
+    }
+  ],
+  "payload_summary": {
+    "n_observations": 2,
+    "n_entries": 3
+  }
+}

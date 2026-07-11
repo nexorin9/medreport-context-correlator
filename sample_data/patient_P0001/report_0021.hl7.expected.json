@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "LIS_HL7-P0001-0021",
+  "source_kind": "LIS_HL7",
+  "observed_at": "2022-01-01T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "丙氨酸氨基转移酶",
+      "prev_value": 24.675,
+      "curr_value": null,
+      "prev_unit": "U/L",
+      "curr_unit": null,
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 7.0,
+      "prev_ref_high": 40.0,
+      "curr_ref_low": null,
+      "curr_ref_high": null,
+      "prev_accession_no": "LIS_HL7-P0001-0020",
+      "curr_accession_no": "",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "天门冬氨酸氨基转移酶",
+      "prev_value": null,
+      "curr_value": 10.668,
+      "prev_unit": null,
+      "curr_unit": "U/L",
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 13.0,
+      "curr_ref_high": 35.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0021",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "肌酐",
+      "prev_value": 70.973,
+      "curr_value": 93.814,
+      "prev_unit": "umol/L",
+      "curr_unit": "umol/L",
+      "delta": 22.840999999999994,
+      "value_axis": "umol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 53.0,
+      "prev_ref_high": 115.0,
+      "curr_ref_low": 53.0,
+      "curr_ref_high": 115.0,
+      "prev_accession_no": "LIS_HL7-P0001-0020",
+      "curr_accession_no": "LIS_HL7-P0001-0021",
+      "expected_status": "OK",
+      "is_abnormal_now": false,
+      "notes": ""
+    },
+    {
+      "item_name": "血小板计数",
+      "prev_value": 265.328,
+      "curr_value": 246.907,
+      "prev_unit": "10^9/L",
+      "curr_unit": "10^9/L",
+      "delta": -18.420999999999964,
+      "value_axis": "10^9/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": 125.0,
+      "prev_ref_high": 350.0,
+      "curr_ref_low": 125.0,
+      "curr_ref_high": 350.0,
+      "prev_accession_no": "LIS_HL7-P0001-0020",
+      "curr_accession_no": "LIS_HL7-P0001-0021",
+      "expected_status": "OK",
+      "is_abnormal_now": false,
+      "notes": ""
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "血红蛋白",
+      "at_time": "2021-11-29T09:00:00+00:00",
+      "magnitude": 5.53070924333357,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0021"
+    }
+  ],
+  "payload_summary": {
+    "n_obx": 3,
+    "n_segments": 7
+  }
+}

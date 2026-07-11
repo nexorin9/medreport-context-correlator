@@ -1,0 +1,7 @@
+MSH|^~\&|LIS|HOSPITAL_A|HIS|HOSPITAL_A|20240715120000||ORU^R01|MSG00003|P|2.5
+PID|1||PAT0003^^^HOSPITAL_A^MR||LI^HUA||19901111|M
+OBR|1|ACC0003|FILL0003|CULT^Blood Culture^L|||20240715113000
+OBX|1|ST|BCORG^Organism 1^L||E. coli|||A|||F
+OBX|2|ST|BCORG^Organism 2^L||K. pneumoniae|||A|||F
+OBX|3|NM|BCTIME^Time to Positivity^L||14.5|h|||N|||F
+NTE|1|L|Two distinct organisms identified; clinical correlation required.

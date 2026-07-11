@@ -1,0 +1,50 @@
+# Docker build context exclusions (keeps image lean + secrets out).
+# Mirror of .gitignore for build-time concerns.
+
+.git
+.gitignore
+.github
+.gitattributes
+
+# Local virtualenvs / caches
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+coverage/
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Node / SPA (built separately by `web/`)
+web/node_modules
+web/dist
+web/build
+
+# Runtime artefacts (mount as volumes, do not bake into image)
+data
+logs
+models
+bench/synth/out
+bench/realistic/out
+bench/snapshots/cache
+
+# Round metadata that must never end up in image
+score.json
+
+# Tests + scripts run outside the container in dev
+tests
+bench/perf/__pycache__
+
+# Docs / sample data already baked into image
+docs/screenshots/*.png
+sample_data/*.jsonl

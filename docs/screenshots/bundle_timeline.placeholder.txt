@@ -1,0 +1,20 @@
+bundle_timeline.png — PatientReportBundle 时间线截图占位
+==========================================================
+
+内容（由浏览器手动截屏后替换此 .txt 文件为同名 .png）：
+
+- PatientList 页：左侧列表（含 P-DEMO-001 / P-DEMO-002 / P-DEMO-003）
+- ReportTimeline 页（主区域）：
+  - Ant Design Timeline 组件
+  - 每条 TimelineItem = 一份 LIS 报告
+  - 时间锚点：observed_at UTC 字符串
+  - Item 表：name / value / unit / ref_low / ref_high / abnormal_flag
+  - 跨报告时间差 > 30 天 → 显示「time_break」分隔
+  - 顶部 stats 卡片：reports_count / tokens_est / time_range / time_breaks
+
+截屏步骤：
+1. bash scripts/demo.sh --local --skip-screenshots
+2. 浏览器打开 http://127.0.0.1:5173
+3. 选择患者 P-DEMO-001 → ReportTimeline 页
+4. 浏览器截屏 → 存为 docs/screenshots/bundle_timeline.png
+5. 删除本 .placeholder.txt

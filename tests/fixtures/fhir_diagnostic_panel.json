@@ -1,0 +1,139 @@
+{
+  "resourceType": "DiagnosticReport",
+  "id": "fhir-dr-2024-001",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+          "code": "LAB",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57021-8",
+        "display": "Comprehensive metabolic panel"
+      }
+    ],
+    "text": "Comprehensive metabolic panel"
+  },
+  "subject": {
+    "reference": "Patient/P-T-EXAMPLE",
+    "display": "Anonymized Patient"
+  },
+  "effectiveDateTime": "2024-05-12T08:30:00+08:00",
+  "issued": "2024-05-12T09:15:00+08:00",
+  "performer": [
+    {
+      "display": "Anonymized LIS"
+    }
+  ],
+  "result": [
+    {
+      "reference": "#obs-glucose",
+      "display": "Glucose"
+    },
+    {
+      "reference": "#obs-sodium",
+      "display": "Sodium"
+    }
+  ],
+  "contained": [
+    {
+      "resourceType": "Observation",
+      "id": "obs-glucose",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "2339-0",
+            "display": "Glucose [Mass/volume] in Blood"
+          }
+        ],
+        "text": "Glucose"
+      },
+      "valueQuantity": {
+        "value": 7.4,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+      },
+      "interpretation": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+              "code": "H",
+              "display": "High"
+            }
+          ]
+        }
+      ],
+      "referenceRange": [
+        {
+          "low": {
+            "value": 3.9,
+            "unit": "mmol/L"
+          },
+          "high": {
+            "value": 6.1,
+            "unit": "mmol/L"
+          }
+        }
+      ]
+    },
+    {
+      "resourceType": "Observation",
+      "id": "obs-sodium",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "2951-2",
+            "display": "Sodium [Moles/volume] in Serum or Plasma"
+          }
+        ],
+        "text": "Sodium"
+      },
+      "valueQuantity": {
+        "value": 138.0,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+      },
+      "interpretation": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+              "code": "N",
+              "display": "Normal"
+            }
+          ]
+        }
+      ],
+      "referenceRange": [
+        {
+          "low": {
+            "value": 135.0,
+            "unit": "mmol/L"
+          },
+          "high": {
+            "value": 145.0,
+            "unit": "mmol/L"
+          },
+          "text": "135-145 mmol/L"
+        }
+      ]
+    }
+  ],
+  "conclusion": "Glucose mildly elevated; otherwise within reference. Recommend fasting glucose recheck."
+}

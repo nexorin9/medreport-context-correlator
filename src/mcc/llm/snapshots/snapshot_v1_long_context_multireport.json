@@ -1,0 +1,234 @@
+{
+  "snapshot_id": "v1_long_context_multireport",
+  "description": "长上下文：5 份不同来源报告（LIS + PACS + FHIR）混合 → 期望 LLM 输出 referenced_chunk_ids ≥ 3 且均为真实 chunk_id；summary_text 控制在 800 字内。",
+  "prompt_template_version": "v1.0.0",
+  "output_schema_version": "v1.0.0",
+  "expected_token_usage": 1280,
+  "query": "近 5 年胸部 CT 表现与肝功能随访",
+  "patient_id": "P-T35-0005",
+  "reports": [
+    {
+      "type": "PACS - 胸部 CT",
+      "source_kind": "PACS_PDF",
+      "patient_id": "P-T35-0005",
+      "accession_no": "PACS-2021-1100",
+      "observed_at": "2021-06-15T08:00:00Z",
+      "items": [],
+      "text_chunks": [
+        {
+          "chunk_id": "PACS-2021-1100-c1",
+          "section": "IMPRESSION",
+          "text": "右肺上叶一枚磨玻璃结节，直径约 6 mm，边界清，密度均匀。"
+        },
+        {
+          "chunk_id": "PACS-2021-1100-c2",
+          "section": "FINDING",
+          "text": "结节未见明显实性成分，余肺野清晰。"
+        }
+      ],
+      "ref_snapshot_at": "2021-01-01T00:00:00Z"
+    },
+    {
+      "type": "LIS - 肝功能",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0005",
+      "accession_no": "LIS-2022-0090",
+      "observed_at": "2022-01-10T01:30:00Z",
+      "items": [
+        {
+          "name": "丙氨酸氨基转移酶",
+          "code": "ALT",
+          "value": 38.0,
+          "unit": "U/L",
+          "ref_low": 7.0,
+          "ref_high": 40.0,
+          "abnormal_flag": "N",
+          "raw_excerpt": "ALT 38 U/L N"
+        },
+        {
+          "name": "天门冬氨酸氨基转移酶",
+          "code": "AST",
+          "value": 30.0,
+          "unit": "U/L",
+          "ref_low": 13.0,
+          "ref_high": 35.0,
+          "abnormal_flag": "N",
+          "raw_excerpt": "AST 30 U/L N"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2022-0090-c1",
+          "section": "COMMENT",
+          "text": "肝功能未见明显异常。"
+        }
+      ],
+      "ref_snapshot_at": "2022-01-01T00:00:00Z"
+    },
+    {
+      "type": "PACS - 胸部 CT 随访",
+      "source_kind": "PACS_DICOM_SR",
+      "patient_id": "P-T35-0005",
+      "accession_no": "PACS-2023-0511",
+      "observed_at": "2023-07-20T08:00:00Z",
+      "items": [],
+      "text_chunks": [
+        {
+          "chunk_id": "PACS-2023-0511-c1",
+          "section": "IMPRESSION",
+          "text": "右肺上叶磨玻璃结节较前略增大至约 8 mm。"
+        }
+      ],
+      "ref_snapshot_at": "2023-01-01T00:00:00Z"
+    },
+    {
+      "type": "FHIR - 诊断报告",
+      "source_kind": "FHIR_DIAGNOSTIC_REPORT",
+      "patient_id": "P-T35-0005",
+      "accession_no": "FHIR-2024-0700",
+      "observed_at": "2024-08-05T10:00:00Z",
+      "items": [
+        {
+          "name": "体重",
+          "code": "WEIGHT",
+          "value": 70.0,
+          "unit": "kg",
+          "ref_low": null,
+          "ref_high": null,
+          "abnormal_flag": "N",
+          "raw_excerpt": "Weight 70 kg",
+          "value_text": "70 kg"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "FHIR-2024-0700-c1",
+          "section": "FINDING",
+          "text": "体重 70 kg；BMI 23.4。"
+        }
+      ],
+      "ref_snapshot_at": "2024-01-01T00:00:00Z"
+    },
+    {
+      "type": "LIS - 肝功能",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0005",
+      "accession_no": "LIS-2024-0901",
+      "observed_at": "2024-09-01T01:30:00Z",
+      "items": [
+        {
+          "name": "丙氨酸氨基转移酶",
+          "code": "ALT",
+          "value": 55.0,
+          "unit": "U/L",
+          "ref_low": 7.0,
+          "ref_high": 40.0,
+          "abnormal_flag": "H",
+          "raw_excerpt": "ALT 55 U/L H"
+        },
+        {
+          "name": "天门冬氨酸氨基转移酶",
+          "code": "AST",
+          "value": 48.0,
+          "unit": "U/L",
+          "ref_low": 13.0,
+          "ref_high": 35.0,
+          "abnormal_flag": "H",
+          "raw_excerpt": "AST 48 U/L H"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2024-0901-c1",
+          "section": "COMMENT",
+          "text": "肝功能较前轻度升高。"
+        }
+      ],
+      "ref_snapshot_at": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "diff_points": [
+    {
+      "item_name": "丙氨酸氨基转移酶",
+      "prev_value": 38.0,
+      "curr_value": 55.0,
+      "prev_ref": [7.0, 40.0],
+      "curr_ref": [7.0, 40.0],
+      "delta": 17.0,
+      "abnormal_flag_change": "N->H",
+      "is_abnormal_now": true,
+      "evidence": {
+        "prev_report_id": "LIS-2022-0090",
+        "curr_report_id": "LIS-2024-0901",
+        "prev_chunk_id": "LIS-2022-0090-c1",
+        "curr_chunk_id": "LIS-2024-0901-c1"
+      }
+    },
+    {
+      "item_name": "天门冬氨酸氨基转移酶",
+      "prev_value": 30.0,
+      "curr_value": 48.0,
+      "prev_ref": [13.0, 35.0],
+      "curr_ref": [13.0, 35.0],
+      "delta": 18.0,
+      "abnormal_flag_change": "N->H",
+      "is_abnormal_now": true,
+      "evidence": {
+        "prev_report_id": "LIS-2022-0090",
+        "curr_report_id": "LIS-2024-0901",
+        "prev_chunk_id": "LIS-2022-0090-c1",
+        "curr_chunk_id": "LIS-2024-0901-c1"
+      }
+    }
+  ],
+  "expected": {
+    "schema_required_fields": [
+      "summary_text",
+      "referenced_chunk_ids",
+      "high_level_findings",
+      "warnings",
+      "notes",
+      "disclaimer",
+      "watermark",
+      "prompt_template_version",
+      "output_schema_version"
+    ],
+    "referenced_chunk_ids_min_count": 3,
+    "referenced_chunk_ids_must_be_subset_of_real_chunks": true,
+    "high_level_findings_min_count": 1,
+    "watermark_must_equal": "ai_summary=true",
+    "disclaimer_must_contain": "不构成诊断建议",
+    "summary_text_max_chars": 800,
+    "summary_text_must_be_string": true,
+    "real_chunk_ids": [
+      "PACS-2021-1100-c1",
+      "PACS-2021-1100-c2",
+      "LIS-2022-0090-c1",
+      "PACS-2023-0511-c1",
+      "FHIR-2024-0700-c1",
+      "LIS-2024-0901-c1"
+    ],
+    "referenced_chunk_ids_must_be_subset_of_real_chunks": true
+  },
+  "llm_response_simulated": {
+    "summary_text": "近 5 年胸部 CT 显示右肺上叶磨玻璃结节由 2021 年 6 mm 增大至 2023 年 8 mm。肝功能在 2022 年正常，至 2024 年 ALT 与 AST 双双升高超出参考范围上限。",
+    "referenced_chunk_ids": [
+      "PACS-2021-1100-c1",
+      "PACS-2023-0511-c1",
+      "LIS-2022-0090-c1",
+      "LIS-2024-0901-c1"
+    ],
+    "high_level_findings": [
+      {
+        "finding": "右肺上叶磨玻璃结节 2 年内由 6 mm 增大至 8 mm",
+        "supporting_chunk_ids": ["PACS-2021-1100-c1", "PACS-2023-0511-c1"]
+      },
+      {
+        "finding": "肝功能 ALT/AST 由正常转为升高",
+        "supporting_chunk_ids": ["LIS-2022-0090-c1", "LIS-2024-0901-c1"]
+      }
+    ],
+    "warnings": [],
+    "notes": "5 份不同来源报告时间跨度约 5 年。"
+  }
+}

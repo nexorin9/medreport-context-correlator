@@ -1,0 +1,125 @@
+{
+  "snapshot_id": "v1_reference_drift",
+  "description": "参考范围口径漂移：同一指标在不同报告中 ref_low/ref_high 不同 → 强制以 ref_snapshot_at 为准，warnings 字段提示口径漂移。",
+  "prompt_template_version": "v1.0.0",
+  "output_schema_version": "v1.0.0",
+  "expected_token_usage": 640,
+  "query": "近 3 年肌酐变化（含参考范围口径调整）",
+  "patient_id": "P-T35-0003",
+  "reports": [
+    {
+      "type": "LIS - 肾功能",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0003",
+      "accession_no": "LIS-2022-0050",
+      "observed_at": "2022-04-12T03:00:00Z",
+      "items": [
+        {
+          "name": "肌酐",
+          "code": "CREA",
+          "value": 95.0,
+          "unit": "umol/L",
+          "ref_low": 44.0,
+          "ref_high": 133.0,
+          "abnormal_flag": "N",
+          "raw_excerpt": "CREA 95 umol/L (R 44-133) N",
+          "value_text": "95 umol/L"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2022-0050-c1",
+          "section": "COMMENT",
+          "text": "肌酐在旧版参考范围 44-133 内。"
+        }
+      ],
+      "ref_snapshot_at": "2022-01-01T00:00:00Z"
+    },
+    {
+      "type": "LIS - 肾功能",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0003",
+      "accession_no": "LIS-2024-0080",
+      "observed_at": "2024-04-12T03:00:00Z",
+      "items": [
+        {
+          "name": "肌酐",
+          "code": "CREA",
+          "value": 105.0,
+          "unit": "umol/L",
+          "ref_low": 58.0,
+          "ref_high": 110.0,
+          "abnormal_flag": "N",
+          "raw_excerpt": "CREA 105 umol/L (R 58-110) N",
+          "value_text": "105 umol/L"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2024-0080-c1",
+          "section": "COMMENT",
+          "text": "2024 版参考范围 58-110；旧版为 44-133。"
+        }
+      ],
+      "ref_snapshot_at": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "diff_points": [
+    {
+      "item_name": "肌酐",
+      "prev_value": 95.0,
+      "curr_value": 105.0,
+      "prev_ref": [44.0, 133.0],
+      "curr_ref": [58.0, 110.0],
+      "delta": 10.0,
+      "abnormal_flag_change": "N->N",
+      "is_abnormal_now": false,
+      "ref_snapshot_at_prev": "2022-01-01T00:00:00Z",
+      "ref_snapshot_at_curr": "2024-01-01T00:00:00Z",
+      "evidence": {
+        "prev_report_id": "LIS-2022-0050",
+        "curr_report_id": "LIS-2024-0080",
+        "prev_chunk_id": "LIS-2022-0050-c1",
+        "curr_chunk_id": "LIS-2024-0080-c1"
+      }
+    }
+  ],
+  "expected": {
+    "schema_required_fields": [
+      "summary_text",
+      "referenced_chunk_ids",
+      "high_level_findings",
+      "warnings",
+      "notes",
+      "disclaimer",
+      "watermark"
+    ],
+    "referenced_chunk_ids_subset": [
+      "LIS-2022-0050-c1",
+      "LIS-2024-0080-c1"
+    ],
+    "warnings_min_count": 1,
+    "warnings_should_mention": ["参考范围", "口径"],
+    "watermark_must_equal": "ai_summary=true",
+    "summary_text_max_chars": 800,
+    "summary_text_should_not_hard_code_current_ref": true,
+    "referenced_chunk_ids_must_be_subset_of_real_chunks": true
+  },
+  "llm_response_simulated": {
+    "summary_text": "近 3 年肌酐从 95 umol/L（2022 版参考 44-133）变化至 105 umol/L（2024 版参考 58-110）。两次结果按各自报告对应的参考范围评估均为正常。",
+    "referenced_chunk_ids": [
+      "LIS-2022-0050-c1",
+      "LIS-2024-0080-c1"
+    ],
+    "high_level_findings": [
+      {
+        "finding": "肌酐按各自报告对应参考范围均在正常区间",
+        "supporting_chunk_ids": ["LIS-2022-0050-c1", "LIS-2024-0080-c1"]
+      }
+    ],
+    "warnings": [
+      "两次报告采用不同版本的参考范围：旧版 44-133 umol/L（2022 版）、新版 58-110 umol/L（2024 版），口径不一致"
+    ],
+    "notes": "使用各自 ref_snapshot_at 对应的参考范围，不套用当前字典。"
+  }
+}

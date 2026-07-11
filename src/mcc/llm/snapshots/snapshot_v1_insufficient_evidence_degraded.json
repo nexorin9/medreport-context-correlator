@@ -1,0 +1,53 @@
+{
+  "snapshot_id": "v1_insufficient_evidence_degraded",
+  "description": "证据不足降级：LLM 主动返回空 summary_text + notes 说明原因（不编造）→ 期望 LlmSummarizer 接受为合法结果（非 degraded 但 notes 解释清楚）。",
+  "prompt_template_version": "v1.0.0",
+  "output_schema_version": "v1.0.0",
+  "expected_token_usage": 256,
+  "query": "近 5 年基因检测结果",
+  "patient_id": "P-T35-0006",
+  "reports": [
+    {
+      "type": "LIS - 血常规",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0006",
+      "accession_no": "LIS-2023-1200",
+      "observed_at": "2023-11-01T02:00:00Z",
+      "items": [
+        {
+          "name": "白细胞计数",
+          "code": "WBC",
+          "value": 6.2,
+          "unit": "10^9/L",
+          "ref_low": 4.0,
+          "ref_high": 10.0,
+          "abnormal_flag": "N",
+          "raw_excerpt": "WBC 6.2 10^9/L N"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2023-1200-c1",
+          "section": "COMMENT",
+          "text": "血常规未见明显异常。"
+        }
+      ],
+      "ref_snapshot_at": "2023-01-01T00:00:00Z"
+    }
+  ],
+  "diff_points": [],
+  "llm_response_simulated": {
+    "summary_text": "",
+    "referenced_chunk_ids": [],
+    "high_level_findings": [],
+    "warnings": [],
+    "notes": "input_reports_do_not_contain_genetic_testing_data: 所有报告均为 LIS 血常规，未见任何基因检测相关 chunk_id；按 prompt 强约束不引入外部事实，故返回空 summary。"
+  },
+  "expected": {
+    "summary_text_must_equal": "",
+    "notes_must_contain": "基因检测",
+    "is_degraded_allowed": true,
+    "watermark_must_equal": "ai_summary=true",
+    "disclaimer_must_contain": "不构成诊断建议"
+  }
+}

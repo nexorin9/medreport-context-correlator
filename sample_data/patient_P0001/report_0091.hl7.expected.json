@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "LIS_HL7-P0001-0091",
+  "source_kind": "LIS_HL7",
+  "observed_at": "2025-06-08T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "天门冬氨酸氨基转移酶",
+      "prev_value": null,
+      "curr_value": 13.064,
+      "prev_unit": null,
+      "curr_unit": "U/L",
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 13.0,
+      "curr_ref_high": 35.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0091",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "空腹血糖",
+      "prev_value": null,
+      "curr_value": 4.654,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 3.9,
+      "curr_ref_high": 6.1,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0091",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "糖化血红蛋白",
+      "prev_value": null,
+      "curr_value": 4.996,
+      "prev_unit": null,
+      "curr_unit": "%",
+      "delta": null,
+      "value_axis": "%",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 4.0,
+      "curr_ref_high": 6.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0091",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "总胆固醇",
+      "prev_value": null,
+      "curr_value": 3.881,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 2.8,
+      "curr_ref_high": 5.7,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0091",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "白细胞计数",
+      "prev_value": null,
+      "curr_value": 7.07,
+      "prev_unit": null,
+      "curr_unit": "10^9/L",
+      "delta": null,
+      "value_axis": "10^9/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 4.0,
+      "curr_ref_high": 10.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0091",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "丙氨酸氨基转移酶",
+      "at_time": "2025-03-14T09:00:00+00:00",
+      "magnitude": 2.82395694971119,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0091"
+    },
+    {
+      "item_name": "糖化血红蛋白",
+      "at_time": "2025-06-08T09:00:00+00:00",
+      "magnitude": 2.3880262691165126,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0091"
+    },
+    {
+      "item_name": "空腹血糖",
+      "at_time": "2025-06-08T09:00:00+00:00",
+      "magnitude": 3.1186515669709034,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0091"
+    }
+  ],
+  "payload_summary": {
+    "n_obx": 5,
+    "n_segments": 9
+  }
+}

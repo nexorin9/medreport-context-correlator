@@ -1,0 +1,138 @@
+# =====================================================================
+# MedReport Context Correlator — main runtime configuration
+# Layered as: defaults.yaml < instance config.yaml < user overrides < env vars
+# (env vars win; see mcc.config.settings.get_settings()).
+# =====================================================================
+
+app:
+  name: medreport-context-correlator
+  version: 0.1.0
+  log_level: INFO          # DEBUG / INFO / WARNING / ERROR
+  log_format: json         # json | console
+
+db:
+  mode: sqlite             # sqlite | postgres
+  sqlite_path: ./data/mcc.sqlite3
+  pg_dsn_env: PG_DSN       # env-var name holding the actual DSN
+
+vector_store:
+  backend: sqlite_vec      # sqlite_vec | pgvector
+  embedding_model: BAAI/bge-small-zh-v1.5
+  embedding_dim: 512
+  cache_dir: ./models/embedder
+  hnsw:
+    m: 16
+    ef_construction: 200
+    ef_search: 64
+
+llm:
+  primary:
+    endpoint: http://localhost:30000/v1
+    model_name: Qwen2.5-7B-Instruct-AWQ
+    timeout_s: 60
+    max_retries: 2
+  fallback:
+    endpoint: http://localhost:30001/v1
+    model_name: Qwen2.5-1.5B-Instruct-AWQ
+    timeout_s: 30
+    max_retries: 1
+  router:
+    healthcheck_interval_s: 30
+    warmup_timeout_s: 120
+    metrics_expose_gpu_status: true
+  prompt_template_version: v1.0.0
+  output_schema_version: v1.0.0
+
+bundle:
+  default_context_window: 131072   # tokens (128k default)
+  window_overlap: 4                # number of reports between windows
+  long_window_threshold: 1048576   # 1M tokens triggers long-window mode
+  tokenizer: cl100k_base           # tiktoken encoder name
+  incremental_cache:
+    enabled: true
+    max_entries: 256
+    persistence_dir: ./data/bundle_cache
+
+retrieval:
+  topk: 20
+  vector_topk: 50
+  mmr_lambda: 0.5
+  enable_synonym_expansion: true
+  enable_time_anchor_validation: true
+  enable_diversity_rerank: true
+  agentic:
+    enabled: true
+    rerank_with_llm: true
+    fallback_to_keyword: true
+
+diff:
+  unit_conversion_axis: strict     # strict | lenient
+  reference_range_policy: snapshot # snapshot | current | hybrid
+  change_point:
+    method: pelt_bocpd_zscore     # pelt | bocpd | zscore | pelt_bocpd_zscore
+    penalty: 10.0
+  multi_item_anomaly:
+    enabled: true
+    sync_window_days: 90
+    severity_weights:
+      abnormal: 1.0
+      time_cluster: 0.6
+      co_direction: 0.4
+
+audit:
+  enabled: true
+  storage_dir: ./data/audit
+  hash_algorithm: sm3
+  chain_file: audit_chain.jsonl
+  evidence_export:
+    include_citation_graph: true
+    include_llm_outputs: true
+  retention_days: 0                # 0 = forever
+
+disclaimer:
+  enforce_on_llm_output: true
+  text_zh: "本输出为信息汇总参考，不构成诊断建议。"
+  text_en: "This output is for informational reference only and does not constitute a diagnostic recommendation."
+  watermark_key: ai_summary
+  watermark_value: true
+
+terminology:
+  default_dict_path: ./src/mcc/config/terminology.json
+  user_override_path: ./data/user_terminology.json
+
+bench:
+  synth:
+    default_patients: 5
+    default_years: 6
+    default_seed: 42
+    type_distribution:
+      LIS: 0.60
+      PACS: 0.25
+      FHIR: 0.15
+    anomaly_rate: 0.10
+  baseline_keyword:
+    bm25_k1: 1.5
+    bm25_b: 0.75
+  report:
+    output_dir: ./bench/snapshots
+    snapshot_baseline_file: baseline_report.json
+
+api:
+  host: 0.0.0.0
+  port: 8080
+  enable_docs: true
+  enable_streaming: true
+  request_timeout_s: 90
+  metrics_path: /metrics
+  health_path: /health
+  ready_path: /ready
+
+web:
+  dev_server_port: 5173
+  api_base_url: http://localhost:8080
+
+docker:
+  gpu_service: sglang-gpu
+  cpu_service: sglang-cpu-fallback
+  auto_switch_on_unreachable: true
+  warmup_healthcheck_retries: 6

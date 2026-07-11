@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064",
+  "source_kind": "FHIR_DIAGNOSTIC_REPORT",
+  "observed_at": "2024-02-14T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "尿素氮",
+      "prev_value": null,
+      "curr_value": 5.854,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 2.5,
+      "curr_ref_high": 7.1,
+      "prev_accession_no": "",
+      "curr_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "空腹血糖",
+      "prev_value": null,
+      "curr_value": 5.408,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 3.9,
+      "curr_ref_high": 6.1,
+      "prev_accession_no": "",
+      "curr_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "总胆固醇",
+      "prev_value": null,
+      "curr_value": 1.434,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 2.8,
+      "curr_ref_high": 5.7,
+      "prev_accession_no": "",
+      "curr_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "甘油三酯",
+      "prev_value": null,
+      "curr_value": 0.937,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 0.4,
+      "curr_ref_high": 1.7,
+      "prev_accession_no": "",
+      "curr_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "总胆固醇",
+      "at_time": "2024-02-14T09:00:00+00:00",
+      "magnitude": 3.7760020096805538,
+      "method": "zscore",
+      "evidence_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064"
+    },
+    {
+      "item_name": "白细胞计数",
+      "at_time": "2023-10-28T09:00:00+00:00",
+      "magnitude": 4.542094941248331,
+      "method": "zscore",
+      "evidence_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064"
+    },
+    {
+      "item_name": "肌酐",
+      "at_time": "2023-08-16T09:00:00+00:00",
+      "magnitude": 2.4590415723165786,
+      "method": "zscore",
+      "evidence_accession_no": "FHIR_DIAGNOSTIC_REPORT-P0001-0064"
+    }
+  ],
+  "payload_summary": {
+    "n_observations": 4,
+    "n_entries": 5
+  }
+}

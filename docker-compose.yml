@@ -1,0 +1,223 @@
+# =====================================================================
+# MedReport Context Correlator — docker-compose (one-shot all-in-one)
+#
+# Services:
+#   - postgres   : pgvector-capable Postgres 16
+#   - sglang-gpu : GPU-resident SGLang (Qwen2.5-7B-Instruct-AWQ)
+#   - sglang-cpu : CPU fallback SGLang (Qwen2.5-1.5B-Instruct-AWQ)
+#   - app        : MedReport Context Correlator FastAPI process
+#
+# The app's LLMRouter auto-probes sglang-gpu first; if it is unhealthy
+# (cold-start, OOM, GPU driver missing) it falls back to sglang-cpu
+# WITHOUT a restart. The fallback state is exposed via /metrics:
+#     mcc_llm_using_gpu{active="primary|fallback"} 0|1
+#
+# Usage:
+#   docker compose up -d            # start everything
+#   docker compose ps               # watch healthchecks converge
+#   docker compose logs -f app      # follow app logs
+#   docker compose down -v          # stop + wipe volumes
+#
+# Override model / endpoint without editing this file:
+#   LLM_PRIMARY_MODEL=Qwen2.5-14B-Instruct-AWQ docker compose up -d app
+# =====================================================================
+
+name: mcc
+
+x-app-env: &app-env
+  # Force container-internal hostnames (override at the OS level only).
+  LLM_OPENAI_COMPAT_URL: ${LLM_OPENAI_COMPAT_URL:-http://sglang-gpu:30000/v1}
+  LLM_CPU_FALLBACK_URL: ${LLM_CPU_FALLBACK_URL:-http://sglang-cpu:30001/v1}
+  LLM_MODEL_NAME: ${LLM_MODEL_NAME:-Qwen2.5-7B-Instruct-AWQ}
+  LLM_CPU_MODEL_NAME: ${LLM_CPU_MODEL_NAME:-Qwen2.5-1.5B-Instruct-AWQ}
+  LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+  LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
+  PROMPT_TEMPLATE_VERSION: ${PROMPT_TEMPLATE_VERSION:-v1.0.0}
+  OUTPUT_SCHEMA_VERSION: ${OUTPUT_SCHEMA_VERSION:-v1.0.0}
+  PG_DSN: ${PG_DSN:-postgresql://mcc:mcc@postgres:5432/mcc}
+  SQLITE_DSN: ${SQLITE_DSN:-sqlite:////app/data/mcc.sqlite3}
+  AUDIT_LOG_DIR: ${AUDIT_LOG_DIR:-/app/data/audit}
+  REFERENCE_RANGE_SNAPSHOT_PATH: ${REFERENCE_RANGE_SNAPSHOT_PATH:-/app/data/reference_ranges/ref_snapshot_2024.json}
+  EMBEDDING_MODEL_DIR: ${EMBEDDING_MODEL_DIR:-/app/models/embedder}
+  EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-BAAI/bge-small-zh-v1.5}
+  MCC_DEGRADED: ${MCC_DEGRADED:-false}
+  MCC_LOG_LEVEL: ${MCC_LOG_LEVEL:-INFO}
+  MCC_LOG_FORMAT: ${MCC_LOG_FORMAT:-json}
+  MCC_ENABLE_STREAMING: ${MCC_ENABLE_STREAMING:-true}
+  # Auto-fallback / warm-up controls.
+  MCC_LLM_HEALTHCHECK_INTERVAL_S: ${MCC_LLM_HEALTHCHECK_INTERVAL_S:-30}
+  MCC_LLM_WARMUP_TIMEOUT_S: ${MCC_LLM_WARMUP_TIMEOUT_S:-120}
+  MCC_LLM_HEALTHCHECK_RETRIES: ${MCC_LLM_HEALTHCHECK_RETRIES:-6}
+  VECTOR_STORE_BACKEND: ${VECTOR_STORE_BACKEND:-pgvector}
+  PYTHONPATH: /app/src
+
+services:
+  # ------------------------------------------------------------------
+  # Postgres + pgvector (vector_store.backend == "pgvector")
+  # ------------------------------------------------------------------
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: mcc-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mcc
+      POSTGRES_USER: mcc
+      POSTGRES_PASSWORD: mcc
+      # Bigger shared_buffers for pgvector HNSW index.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mcc -d mcc || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - mcc-net
+    # Exposed only on localhost by default; reverse-proxy via app in prod.
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+
+  # ------------------------------------------------------------------
+  # SGLang — GPU-resident primary
+  # ------------------------------------------------------------------
+  sglang-gpu:
+    image: lmsysorg/sglang:latest
+    container_name: mcc-sglang-gpu
+    restart: unless-stopped
+    runtime: nvidia                # uses host NVIDIA driver (nvidia-container-toolkit)
+    environment:
+      HF_HOME: /models
+      TRANSFORMERS_CACHE: /models
+      SGLANG_USE_MODELSCOPE: "False"
+    command:
+      - python3
+      - -m
+      - sglang.launch_server
+      - --model-path
+      - ${LLM_PRIMARY_MODEL:-Qwen2.5-7B-Instruct-AWQ}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "30000"
+      - --mem-fraction-static
+      - "0.85"
+      - --context-length
+      - "131072"
+      - --quantization
+      - awq_marlin
+      - --trust-remote-code
+    volumes:
+      - llm-models:/models          # HuggingFace cache (shared across GPU/CPU)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${NVIDIA_VISIBLE_DEVICES:-all}
+              capabilities: [gpu]
+    healthcheck:
+      # /v1/models returns the served model id once the server is ready.
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:30000/v1/models >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 180s           # model load + CUDA warm-up can take minutes
+    networks:
+      - mcc-net
+    # Internal-only port; not exposed to host.
+    expose:
+      - "30000"
+
+  # ------------------------------------------------------------------
+  # SGLang — CPU fallback (smaller model; same image, different args)
+  # ------------------------------------------------------------------
+  sglang-cpu:
+    image: lmsysorg/sglang:latest
+    container_name: mcc-sglang-cpu
+    restart: unless-stopped
+    environment:
+      HF_HOME: /models
+      TRANSFORMERS_CACHE: /models
+      SGLANG_CPU_TARGET: "1"
+      SGLANG_USE_MODELSCOPE: "False"
+    command:
+      - python3
+      - -m
+      - sglang.launch_server
+      - --model-path
+      - ${LLM_CPU_MODEL:-Qwen2.5-1.5B-Instruct-AWQ}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "30001"
+      - --mem-fraction-static
+      - "0.6"
+      - --context-length
+      - "131072"
+      - --quantization
+      - awq
+      - --device
+      - cpu
+      - --trust-remote-code
+    volumes:
+      - llm-models:/models
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:30001/v1/models >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 240s           # CPU load is slower than GPU
+    networks:
+      - mcc-net
+    expose:
+      - "30001"
+
+  # ------------------------------------------------------------------
+  # MedReport Context Correlator — FastAPI process
+  # ------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: medreport-context-correlator:local
+    container_name: mcc-app
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      # Override the Postgres DSN inside the container to use the service name.
+      PG_DSN: ${PG_DSN:-postgresql://mcc:mcc@postgres:5432/mcc}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      sglang-gpu:
+        condition: service_started  # don't block startup on GPU warm-up; router handles fallback
+      sglang-cpu:
+        condition: service_started
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./bench/synth/out:/app/bench/synth/out
+      - ./bench/realistic/out:/app/bench/realistic/out
+      # Mount sample_data read-only so demos don't accidentally mutate it.
+      - ./sample_data:/app/sample_data:ro
+      # Mount optional user overrides (terminology / reference snapshots).
+      - ./config.user.yaml:/app/config.user.yaml:ro
+    ports:
+      - "${MCC_APP_HOST_PORT:-8080}:8080"
+    networks:
+      - mcc-net
+
+networks:
+  mcc-net:
+    driver: bridge
+    name: mcc-net
+
+volumes:
+  pgdata:
+    name: mcc-pgdata
+  llm-models:
+    name: mcc-llm-models

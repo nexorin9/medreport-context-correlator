@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "LIS_HL7-P0001-0068",
+  "source_kind": "LIS_HL7",
+  "observed_at": "2024-04-25T09:00:00+00:00",
+  "expected_diff_points": [
+    {
+      "item_name": "天门冬氨酸氨基转移酶",
+      "prev_value": null,
+      "curr_value": 27.695,
+      "prev_unit": null,
+      "curr_unit": "U/L",
+      "delta": null,
+      "value_axis": "U/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 13.0,
+      "curr_ref_high": 35.0,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0068",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    },
+    {
+      "item_name": "尿素氮",
+      "prev_value": null,
+      "curr_value": 4.016,
+      "prev_unit": null,
+      "curr_unit": "mmol/L",
+      "delta": null,
+      "value_axis": "mmol/L",
+      "abnormal_flag_change": "",
+      "prev_ref_low": null,
+      "prev_ref_high": null,
+      "curr_ref_low": 2.5,
+      "curr_ref_high": 7.1,
+      "prev_accession_no": "",
+      "curr_accession_no": "LIS_HL7-P0001-0068",
+      "expected_status": "MISSING",
+      "is_abnormal_now": false,
+      "notes": "value missing on one side"
+    }
+  ],
+  "expected_change_points": [
+    {
+      "item_name": "总胆固醇",
+      "at_time": "2024-02-14T09:00:00+00:00",
+      "magnitude": 3.7760020096805538,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0068"
+    },
+    {
+      "item_name": "白细胞计数",
+      "at_time": "2023-10-28T09:00:00+00:00",
+      "magnitude": 4.542094941248331,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0068"
+    },
+    {
+      "item_name": "血红蛋白",
+      "at_time": "2024-03-04T09:00:00+00:00",
+      "magnitude": 10.864804075151998,
+      "method": "zscore",
+      "evidence_accession_no": "LIS_HL7-P0001-0068"
+    }
+  ],
+  "payload_summary": {
+    "n_obx": 2,
+    "n_segments": 6
+  }
+}

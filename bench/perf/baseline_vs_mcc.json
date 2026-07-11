@@ -1,0 +1,69 @@
+{
+  "format": "mcc_baseline_vs_mcc_v1",
+  "metadata": {
+    "timestamp": "2026-07-10T21:48:07.533134+00:00",
+    "scales": [
+      30,
+      80
+    ],
+    "repeats": 2,
+    "seed": 0,
+    "cold_latency_ms": 800.0
+  },
+  "rows": [
+    {
+      "scale": "light_30",
+      "report_count": 30,
+      "baseline": {
+        "count": 10,
+        "p50_ms": 0.303,
+        "p95_ms": 0.438,
+        "p99_ms": 0.438,
+        "max_ms": 0.438,
+        "mean_ms": 0.3157,
+        "recall_proxy": 0.6
+      },
+      "mcc": {
+        "count": 10,
+        "p50_ms": 43.846,
+        "p95_ms": 44.661,
+        "p99_ms": 44.661,
+        "max_ms": 44.661,
+        "mean_ms": 43.421,
+        "recall_proxy": 0.6
+      },
+      "p50_speedup": 144.7062706270627,
+      "notes": [
+        "baseline: keyword + recency (no LLM, no vector store)",
+        "mcc: HashEmbedder + SqliteVecStore + mock SGLang rerank"
+      ]
+    },
+    {
+      "scale": "standard_80",
+      "report_count": 80,
+      "baseline": {
+        "count": 10,
+        "p50_ms": 0.421,
+        "p95_ms": 0.722,
+        "p99_ms": 0.722,
+        "max_ms": 0.722,
+        "mean_ms": 0.4806,
+        "recall_proxy": 0.6
+      },
+      "mcc": {
+        "count": 10,
+        "p50_ms": 47.782,
+        "p95_ms": 49.559,
+        "p99_ms": 49.559,
+        "max_ms": 49.559,
+        "mean_ms": 46.4737,
+        "recall_proxy": 0.6
+      },
+      "p50_speedup": 113.49643705463183,
+      "notes": [
+        "baseline: keyword + recency (no LLM, no vector store)",
+        "mcc: HashEmbedder + SqliteVecStore + mock SGLang rerank"
+      ]
+    }
+  ]
+}

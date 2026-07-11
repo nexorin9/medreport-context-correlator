@@ -1,0 +1,22 @@
+diff_panel.png — DiffPanel 差异点面板截图占位
+==============================================
+
+内容（由浏览器手动截屏后替换此 .txt 文件为同名 .png）：
+
+- DiffPanel 主区：
+  - 顶部：Query 输入框 + 时间窗（from / to）
+  - 中部：DiffPoint 表
+    - 列：item_name / prev_value → curr_value / delta / unit / abnormal_flag / is_abnormal_now
+    - 行：可点击展开 → 抽屉显示 prev_report_id + curr_report_id + chunk 原文段落引用
+  - 底部：LLM summary（带 disclaimer + ai_summary=true 水印）
+  - 右侧：override 按钮
+    - 采纳（绿）
+    - 修正（黄）+ 备注 textarea
+    - 驳回（红）+ 双签 stub（高敏 override）
+
+截屏步骤：
+1. bash scripts/demo.sh --local --skip-screenshots
+2. 浏览器打开 http://127.0.0.1:5173
+3. 切到 DiffPanel，输入查询，提交
+4. 浏览器截屏 → 存为 docs/screenshots/diff_panel.png
+5. 删除本 .placeholder.txt

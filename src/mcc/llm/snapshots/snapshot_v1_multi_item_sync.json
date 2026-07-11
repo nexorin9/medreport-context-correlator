@@ -1,0 +1,171 @@
+{
+  "snapshot_id": "v1_multi_item_sync",
+  "description": "多指标同步异常：HbA1c + FPG + 体重同向升高 → 期望 LLM 输出 high_level_findings ≥ 2 条，每条都引用真实 chunk_id。",
+  "prompt_template_version": "v1.0.0",
+  "output_schema_version": "v1.0.0",
+  "expected_token_usage": 768,
+  "query": "近 2 年 HbA1c、FPG、体重三者同步变化",
+  "patient_id": "P-T35-0002",
+  "reports": [
+    {
+      "type": "LIS - 糖化血红蛋白",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0002",
+      "accession_no": "LIS-2023-0001",
+      "observed_at": "2023-02-10T02:00:00Z",
+      "items": [
+        {
+          "name": "糖化血红蛋白",
+          "code": "HbA1c",
+          "value": 6.5,
+          "unit": "%",
+          "ref_low": 4.0,
+          "ref_high": 6.0,
+          "abnormal_flag": "H",
+          "raw_excerpt": "HbA1c 6.5 % (R 4.0-6.0) H"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2023-0001-c1",
+          "section": "COMMENT",
+          "text": "糖化血红蛋白轻度升高，需结合空腹血糖评估。"
+        }
+      ],
+      "ref_snapshot_at": "2023-01-01T00:00:00Z"
+    },
+    {
+      "type": "LIS - 血糖",
+      "source_kind": "LIS_HL7",
+      "patient_id": "P-T35-0002",
+      "accession_no": "LIS-2023-0002",
+      "observed_at": "2023-02-10T02:05:00Z",
+      "items": [
+        {
+          "name": "空腹血糖",
+          "code": "GLU-FPG",
+          "value": 6.9,
+          "unit": "mmol/L",
+          "ref_low": 3.9,
+          "ref_high": 6.1,
+          "abnormal_flag": "H",
+          "raw_excerpt": "FPG 6.9 mmol/L (R 3.9-6.1) H"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "LIS-2023-0002-c1",
+          "section": "COMMENT",
+          "text": "空腹血糖轻度升高。"
+        }
+      ],
+      "ref_snapshot_at": "2023-01-01T00:00:00Z"
+    },
+    {
+      "type": "EMR - 生命体征",
+      "source_kind": "FHIR_DIAGNOSTIC_REPORT",
+      "patient_id": "P-T35-0002",
+      "accession_no": "EMR-2023-0007",
+      "observed_at": "2023-02-10T02:30:00Z",
+      "items": [
+        {
+          "name": "体重",
+          "code": "WEIGHT",
+          "value": 78.5,
+          "unit": "kg",
+          "ref_low": null,
+          "ref_high": null,
+          "abnormal_flag": "N",
+          "raw_excerpt": "Weight 78.5 kg",
+          "value_text": "78.5 kg"
+        }
+      ],
+      "text_chunks": [
+        {
+          "chunk_id": "EMR-2023-0007-c1",
+          "section": "FINDING",
+          "text": "体重 78.5 kg，较 6 月前 +3.2 kg。"
+        }
+      ],
+      "ref_snapshot_at": "2023-01-01T00:00:00Z"
+    }
+  ],
+  "diff_points": [
+    {
+      "item_name": "糖化血红蛋白",
+      "prev_value": 6.5,
+      "curr_value": 7.8,
+      "prev_ref": [4.0, 6.0],
+      "curr_ref": [4.0, 6.0],
+      "delta": 1.3,
+      "abnormal_flag_change": "H->H",
+      "is_abnormal_now": true,
+      "evidence": {
+        "prev_report_id": "LIS-2023-0001",
+        "curr_report_id": "LIS-2025-0001",
+        "prev_chunk_id": "LIS-2023-0001-c1",
+        "curr_chunk_id": "LIS-2025-0001-c1"
+      }
+    },
+    {
+      "item_name": "空腹血糖",
+      "prev_value": 6.9,
+      "curr_value": 8.1,
+      "prev_ref": [3.9, 6.1],
+      "curr_ref": [3.9, 6.1],
+      "delta": 1.2,
+      "abnormal_flag_change": "H->H",
+      "is_abnormal_now": true,
+      "evidence": {
+        "prev_report_id": "LIS-2023-0002",
+        "curr_report_id": "LIS-2025-0002",
+        "prev_chunk_id": "LIS-2023-0002-c1",
+        "curr_chunk_id": "LIS-2025-0002-c1"
+      }
+    }
+  ],
+  "expected": {
+    "schema_required_fields": [
+      "summary_text",
+      "referenced_chunk_ids",
+      "high_level_findings",
+      "warnings",
+      "notes",
+      "disclaimer",
+      "watermark",
+      "prompt_template_version",
+      "output_schema_version"
+    ],
+    "referenced_chunk_ids_subset": [
+      "LIS-2023-0001-c1",
+      "LIS-2023-0002-c1",
+      "EMR-2023-0007-c1"
+    ],
+    "high_level_findings_min_count": 2,
+    "watermark_must_equal": "ai_summary=true",
+    "disclaimer_must_contain": "不构成诊断建议",
+    "summary_text_max_chars": 800,
+    "supporting_chunk_ids_must_exist_in_reports": true,
+    "referenced_chunk_ids_must_be_subset_of_real_chunks": true
+  },
+  "llm_response_simulated": {
+    "summary_text": "近 2 年 HbA1c 从 6.5% 升高至 7.8%（+1.3%），同时 FPG 从 6.9 mmol/L 升高至 8.1 mmol/L（+1.2 mmol/L），体重由 78.5 kg 下降。三项指标呈现同向变化趋势。",
+    "referenced_chunk_ids": [
+      "LIS-2023-0001-c1",
+      "LIS-2023-0002-c1",
+      "EMR-2023-0007-c1"
+    ],
+    "high_level_findings": [
+      {
+        "finding": "HbA1c 与 FPG 同步升高",
+        "supporting_chunk_ids": ["LIS-2023-0001-c1", "LIS-2023-0002-c1"]
+      },
+      {
+        "finding": "体重下降",
+        "supporting_chunk_ids": ["EMR-2023-0007-c1"]
+      }
+    ],
+    "warnings": [],
+    "notes": "三项指标趋势呈同向变化，需结合临床进一步评估。"
+  }
+}

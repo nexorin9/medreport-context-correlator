@@ -1,0 +1,8 @@
+MSH|^~\&|LIS|HOSPITAL_A|HIS|HOSPITAL_A|20240715103000||ORU^R01|MSG00001|P|2.5
+PID|1||PAT0001^^^HOSPITAL_A^MR||DOE^JOHN||19800101|M
+OBR|1|ACC0001|FILL0001|CBC^Complete Blood Count^L|||20240715093000|||||||||DR.SMITH
+OBX|1|NM|GLU^Glucose^L||5.6|mmol/L|3.9-6.1|N|||F
+OBX|2|NM|HGB^Hemoglobin^L||120|g/L|120-160|L|||F
+OBX|3|NM|WBC^White Blood Cells^L||7.2|10*9/L|4.0-10.0|N|||F
+NTE|1|L|Patient fasting 12 hours prior to draw.
+NTE|2|L|Specimen hemolysis index: minimal.

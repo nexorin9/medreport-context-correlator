@@ -1,0 +1,4 @@
+# Tests samples placeholder
+# Real HL7 ORU^R01 / PACS PDF / DICOM SR / FHIR fixtures will be committed
+# here starting in task #3 (M1 HL7), task #4 (M1 PACS), task #5 (M1 FHIR),
+# and task #17 (M1 end-to-end mixed). This file keeps the directory tracked.

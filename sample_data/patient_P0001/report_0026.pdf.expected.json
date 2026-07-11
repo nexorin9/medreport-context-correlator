@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "patient_id": "P0001",
+  "accession_no": "PACS_PDF-P0001-0026",
+  "source_kind": "PACS_PDF",
+  "observed_at": "2022-04-02T09:00:00+00:00",
+  "expected_diff_points": [],
+  "expected_change_points": [],
+  "payload_summary": {
+    "n_findings": 1,
+    "is_abnormal": false,
+    "size_bytes": 2198
+  }
+}

@@ -1,0 +1,41 @@
+# Reference-Range Drift Policy (T24)
+# ---------------------------------
+# Severity tuning knobs for ``mcc.diff.ref_range_drift.RefRangeDriftDetector``.
+# All values are 0..10 unless noted. The detector multiplies the configured
+# base by a magnitude factor (log-scale; see ``RefRangeDriftDetector._mag_factor``)
+# and clamps to ``[min_clip, severity_ceiling]``.
+#
+# Loaded via ``mcc.config.terminology.load_drift_policy``. Missing or
+# unreadable file → defaults from ``DEFAULT_DRIFT_POLICY_DICT``.
+
+# LOW_SHIFT: prev.ref.low != curr.ref.low (units-compatible)
+low_shift_severity: 4.0
+
+# HIGH_SHIFT: prev.ref.high != curr.ref.high (units-compatible)
+high_shift_severity: 4.0
+
+# UNIT_SHIFT: prev.unit != curr.unit (numeric bounds may be equal).
+# Typically indicates LIS vendor change → worth surfacing.
+unit_shift_severity: 5.0
+
+# DICT_VERSION: ref_snapshot_at differs but numeric bounds equal
+# (dictionary label bumped without clinical window change). Lowest severity.
+dict_version_severity: 1.5
+
+# BOUNDS_GREW: new report has strictly wider window
+# (lower low OR higher high).
+bounds_grew_severity: 3.0
+
+# BOUNDS_SHRUNK: new report has strictly narrower window.
+# Clinically more impactful (more values flagged abnormal).
+bounds_shrunk_severity: 5.0
+
+# Maximum severity any drift can take (clamp ceiling).
+severity_ceiling: 10.0
+
+# Below this magnitude, the severity factor stays at 1.0× (avoid spamming
+# the audit chain for sub-1% floating-point bound edits).
+magnitude_epsilon: 0.000001
+
+# Floor for severity (rare; can be 0.0).
+min_clip: 0.0
